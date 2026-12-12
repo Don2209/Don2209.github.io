@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rufaro Sitotombe</title>
+<meta name="claude:search" content="A personal portfolio website for a full-stack software developer based in Harare, Zimbabwe. Visitors read about his experience, featured multilingual sentiment analysis project, a filterable grid of other public and private projects, tech stack, certifications and contact links. It has an illustrated dusk landscape of granite balancing rocks over a lake with a floating terminal card, on a deep teal ground with coral accents. Also a developer portfolio, personal homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2a33;--deep:#071d24;--ink:#f3ede4;--soft:#b9cbc9;--sand:#ffd9a8;--coral:#ff6a45;--sky:#7fd4e0;--card:#0f3540;--line:#1d4a55}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1e9;--deep:#ece4d8;--ink:#10262c;--soft:#46605f;--card:#ffffff;--line:#dcd2c3;--sky:#13798a}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f6f1e9;--deep:#ece4d8;--ink:#10262c;--soft:#46605f;--card:#ffffff;--line:#dcd2c3;--sky:#13798a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);max-width:none}
+nav .logo{font:800 20px Outfit,sans-serif;text-decoration:none;margin-right:auto}
+nav .logo span{color:var(--coral)}
+nav .links{display:flex;gap:22px;font-size:15px;color:var(--soft);overflow-x:auto}
+nav .links a{text-decoration:none;flex:none;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:640px){nav .links{gap:16px;font-size:14px}nav .hide{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">rufaro<span>.</span>dev</a>
+  <div class="links"><a href="#work">Work</a><a href="#project">Project</a><a href="#projects">More</a><a href="#stack" class="hide">Stack</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#0d3a45 0%,#1a4b52 38%,#c9644a 78%,#ff9a62 100%);color:#f7efe5;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;min-height:min(720px,88vh);position:relative;z-index:2}
+.hero .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(7,29,36,.55);border:1px solid rgba(255,217,168,.35);color:var(--sand);padding:7px 14px;border-radius:999px;font-size:14px;margin-bottom:22px}
+.hero .tag i{width:8px;height:8px;border-radius:50%;background:#5be38f;box-shadow:0 0 0 4px rgba(91,227,143,.2)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);font-weight:800;letter-spacing:-1px}
+.hero .role{font:600 clamp(19px,2.2vw,24px)/1.3 Outfit,sans-serif;color:var(--sand);margin:16px 0 18px}
+.hero p.lead{max-width:520px;color:#e7ddd2;font-size:17px;margin:0 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--coral);color:#1a0d08}
+.btn.ghost{border:1.5px solid rgba(247,239,229,.5);color:#f7efe5}
+.btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.scene{position:relative;align-self:end;height:100%;min-height:440px}
+.scene svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.term{position:absolute;top:12%;right:4%;width:min(380px,88%);background:rgba(7,22,28,.92);border:1px solid rgba(127,212,224,.3);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);font:13.5px/1.6 'JetBrains Mono',monospace;color:#cfe3e1;overflow:hidden;animation:float 6s ease-in-out infinite}
+.term .bar{display:flex;gap:6px;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.term .bar b{width:11px;height:11px;border-radius:50%;background:#ff6a45}.term .bar b:nth-child(2){background:#ffd9a8}.term .bar b:nth-child(3){background:#5be38f}
+.term pre{margin:0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .c{color:#7fd4e0}.term .s{color:#ffd9a8}.term .k{color:#ff8f70}.term .g{color:#5be38f}.term .m{color:#6d8b8c}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:24px}.scene{min-height:420px;margin-inline:calc(-1*max(5vw,16px))}.term{top:4%;right:50%;transform:translateX(50%);animation:none}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="tag"><i></i> Open to remote roles</span>
+    <h1>Rufaro Sitotombe</h1>
+    <p class="role">Full-stack software developer · Python, JavaScript, PHP</p>
+    <p class="lead">I build and ship production web apps, from React front ends to REST APIs, databases and cloud deployment. I'm based in Harare, Zimbabwe, and recently graduated with a BSc Honours in Artificial Intelligence and Machine Learning.</p>
+    <div class="btns">
+      <a class="btn main" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/Don2209">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/rufaro-don-sitotombe">LinkedIn</a>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 640 460" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0"/><stop offset="1" stop-color="#ff7b4f"/></linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8875c"/><stop offset="1" stop-color="#3a5a62"/></linearGradient>
+        <linearGradient id="rockA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3b36"/><stop offset="1" stop-color="#2b2023"/></linearGradient>
+        <linearGradient id="rockB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a2c"/><stop offset="1" stop-color="#1a1418"/></linearGradient>
+      </defs>
+      <circle cx="210" cy="300" r="78" fill="url(#sun)" opacity=".95"/>
+      <path d="M0 330 C80 300 140 318 210 306 C300 290 360 312 440 300 C520 288 590 306 640 296 V360 H0Z" fill="#a85a52" opacity=".55"/>
+      <rect x="0" y="352" width="640" height="108" fill="url(#lake)"/>
+      <g stroke="#ffd9a8" stroke-linecap="round" opacity=".55"><path d="M150 372h110" stroke-width="3"/><path d="M172 388h66" stroke-width="2.4"/><path d="M190 404h30" stroke-width="2"/></g>
+      <!-- balancing rocks -->
+      <g>
+        <ellipse cx="470" cy="356" rx="150" ry="10" fill="#1b2a2f" opacity=".5"/>
+        <path d="M360 356 C352 318 380 290 430 286 C480 282 540 290 560 318 C574 338 570 356 560 356Z" fill="url(#rockB)"/>
+        <path d="M430 286 C470 282 530 290 556 316 C540 300 500 294 460 296Z" fill="#7a514a" opacity=".6"/>
+        <path d="M418 288 C406 262 420 236 452 232 C486 228 512 244 514 268 C516 284 500 292 470 292 C446 292 426 294 418 288Z" fill="url(#rockA)"/>
+        <path d="M452 232 C482 228 508 242 512 262 C500 248 478 240 456 242Z" fill="#a46a5c" opacity=".7"/>
+        <path d="M448 232 C440 210 452 190 476 188 C500 186 516 200 514 218 C512 232 496 236 476 236 C462 236 452 238 448 232Z" fill="url(#rockA)"/>
+        <path d="M476 188 C496 186 512 198 513 212 C504 202 492 196 478 197Z" fill="#c08068" opacity=".75"/>
+        <path d="M486 186 C482 172 490 160 504 160 C518 160 526 170 524 182 C522 190 512 192 502 192 C494 192 488 192 486 186Z" fill="url(#rockA)"/>
+        <path d="M504 160 C516 160 524 168 524 176 C518 170 512 166 505 166Z" fill="#d49276" opacity=".8"/>
+      </g>
+      <g>
+        <path d="M0 360 C10 330 40 312 80 316 C120 320 140 340 136 360Z" fill="url(#rockB)"/>
+        <path d="M30 318 C24 296 40 280 66 282 C92 284 104 300 98 316 C80 322 50 324 30 318Z" fill="url(#rockA)"/>
+        <path d="M66 282 C88 284 100 296 99 308 C90 298 80 292 68 292Z" fill="#a46a5c" opacity=".7"/>
+      </g>
+      <g fill="#0f2a30"><path d="M600 360 l6-34 6 34z"/><path d="M590 360 l4-22 4 22z"/><circle cx="606" cy="320" r="10"/><circle cx="594" cy="334" r="7"/></g>
+      <g fill="#ffd9a8" opacity=".85"><circle cx="560" cy="70" r="1.6"/><circle cx="600" cy="120" r="1.2"/><circle cx="90" cy="60" r="1.4"/><circle cx="150" cy="110" r="1"/><circle cx="330" cy="40" r="1.3"/></g>
+    </svg>
+    <div class="term">
+      <div class="bar"><b></b><b></b><b></b></div>
+<pre><span class="m"># bantu.info sentiment API</span>
+<span class="c">POST</span> /api/sentiment
+{ <span class="k">"text"</span>: <span class="s">"Ndinofara zvikuru nhasi"</span> }
+
+<span class="m">→ 200 OK</span>
+{ <span class="k">"language"</span>: <span class="s">"shona"</span>,
+  <span class="k">"label"</span>: <span class="g">"positive"</span> }</pre>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.stats{background:var(--deep)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font:800 clamp(36px,5vw,56px)/1 Outfit,sans-serif;color:var(--coral)}
+.stat span{color:var(--soft);font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats band" aria-label="Highlights"><div class="wrap">
+  <div class="stat"><b>2022</b><span>shipping production code since</span></div>
+  <div class="stat"><b>4</b><span>client products built at Visyntech</span></div>
+  <div class="stat"><b>99.9%</b><span>platform stability supported through testing</span></div>
+  <div class="stat"><b>3</b><span>languages: English, Shona, Swahili</span></div>
+</div></section>
+
+<style>
+.work .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:48px}
+.work .intro p{color:var(--soft);max-width:380px}
+.jobs{display:grid;gap:18px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:12px}
+.job h3{font-size:22px}
+.job .co{color:var(--sky);font-weight:600}
+.job .when{color:var(--soft);font-size:14px;white-space:nowrap}
+.job ul{margin:0;padding-left:18px;color:var(--soft)}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--coral)}
+@media(max-width:860px){.work .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<section class="work band" id="work"><div class="wrap">
+  <div class="intro">
+    <h2>Where I've built things</h2>
+    <p>Real products for real clients: e-learning, school administration, wildlife monitoring and automotive sales, plus a QA role keeping production platforms stable.</p>
+  </div>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<style>
+.project{background:var(--deep)}
+.project .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.project .kicker{color:var(--coral);font-weight:600;margin-bottom:10px}
+.project p{color:var(--soft);max-width:560px}
+.pipe{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.step i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral);font:700 15px Outfit,sans-serif;font-style:normal}
+.step b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.step span{color:var(--soft);font-size:14.5px}
+.metric{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.metric div{border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.metric b{font:700 22px Outfit,sans-serif;color:var(--sand)}
+:root[data-theme=light] .metric b{color:#b5532f}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .metric b{color:#b5532f}}
+.metric span{display:block;color:var(--soft);font-size:13px}
+@media(max-width:860px){.project .wrap{grid-template-columns:1fr}}
+</style>
+<section class="project band" id="project"><div class="wrap">
+  <div>
+    <p class="kicker">Featured project · BSc Honours capstone</p>
+    <h2>bantu.info: sentiment analysis for Shona, Ndebele and English</h2>
+    <p>African languages are badly served by most NLP tools. With a two-person team over a 32-week programme, I built and deployed a platform that collects text from across the web and classifies its sentiment in all three languages.</p>
+    <div class="metric">
+      <div><b>0.559</b><span>macro-F1, 5-fold CV</span></div>
+      <div><b>0.553</b><span>macro-F1, held-out set</span></div>
+      <div><b>71 pages</b><span>technical dissertation</span></div>
+    </div>
+    <div class="btns"><a class="btn main" href="https://bantu.info">Visit bantu.info</a></div>
+  </div>
+  <div class="pipe" id="pipe"></div>
+</div></section>
+
+<style>
+.more .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
+.more .head h2{margin:0}
+.more .head p{color:var(--soft);margin:0;max-width:520px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1a0d08}
+.filters button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:transform .15s,border-color .15s}
+.proj:hover{transform:translateY(-3px);border-color:var(--coral)}
+.proj .top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.proj .cat{font-size:13px;color:var(--sky);font-weight:600}
+.proj .vis{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.proj h3{font-size:20px;margin-bottom:10px}
+.proj p{color:var(--soft);font-size:15px;margin:0 0 16px;flex:1}
+.proj .chips span{font-size:12.5px;padding:4px 10px}
+.proj a.go{margin-top:14px;font-weight:600;color:var(--coral);text-decoration:none;font-size:15px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="more band" id="projects"><div class="wrap">
+  <div class="head">
+    <h2>More things I've built</h2>
+    <p>A selection from 70+ repositories. Private repos are client or in-house work, so the code isn't public, but I'm happy to walk through them in an interview.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.stack .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stack h2{grid-column:1/-1;margin-bottom:8px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.group h3{font-size:18px;margin-bottom:14px;color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+@media(max-width:900px){.stack .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stack .wrap{grid-template-columns:1fr}}
+</style>
+<section class="stack band" id="stack"><div class="wrap" id="groups">
+  <h2>Tools I use every day</h2>
+</div></section>
+
+<style>
+.creds{background:var(--deep)}
+.creds .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.cred{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cred:last-child{border-bottom:0}
+.cred i{flex:none;width:12px;height:12px;margin-top:7px;border-radius:3px;background:var(--coral);transform:rotate(45deg)}
+.cred b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.cred span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.creds .wrap{grid-template-columns:1fr;gap:24px}}
+</style>
+<section class="creds band"><div class="wrap">
+  <div>
+    <h2>Education</h2>
+    <div class="cred"><i></i><div><b>BSc Honours, Artificial Intelligence and Machine Learning</b><span>University of Zimbabwe · conferred 14 August 2026</span></div></div>
+  </div>
+  <div>
+    <h2>Certifications</h2>
+    <div id="certs"></div>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--coral);color:#1a0d08;text-align:center}
+.contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:14px}
+.contact p{max-width:560px;margin:0 auto 28px;font-size:17px}
+.contact .btns{justify-content:center}
+.contact .btn.main{background:#1a0d08;color:#ffd9a8}
+.contact .btn.ghost{border-color:#1a0d08;color:#1a0d08}
+.contact .addr{margin-top:22px;font:500 15px 'JetBrains Mono',monospace}
+footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center;padding:22px 16px}
+</style>
+<section class="contact band" id="contact"><div class="wrap">
+  <h2>Let's build something</h2>
+  <p>I'm looking for remote software roles where I can ship real features and keep learning. Drop me a line.</p>
+  <div class="btns">
+    <a class="btn main" href="mailto:rufarodon@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/rufaro-don-sitotombe">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/Don2209">GitHub</a>
+  </div>
+  <p class="addr">rufarodon@gmail.com · +263 77 635 5347</p>
+</div></section>
+<footer>© 2026 Rufaro D. Sitotombe · Harare, Zimbabwe</footer>
+
+<script>
+{
+const jobs=[
+ {t:"Software Developer",co:"Visyn Technologies (Visyntech), Harare",w:"2022 – present",p:[
+  "Build and maintain full-stack features for four client products: an e-learning platform, a school ERP, a wildlife monitoring system and an automotive CRM.",
+  "React front ends with Python, JavaScript and PHP back ends on PostgreSQL, including logins, role-based access, reporting and third-party integrations.",
+  "Set up the shared REST API conventions and database standards used across all four products.",
+  "Containerise services with Docker and deploy to Google Cloud Run and Oracle Cloud."]},
+ {t:"Software Engineer and QA Specialist",co:"Brainstake",w:"2023 – Dec 2024",p:[
+  "Built features and REST endpoints for a full-stack e-school platform.",
+  "Wrote automated and regression test suites, contributing to 99.9% system stability.",
+  "Traced and fixed production bugs across the application, API and database layers."]},
+ {t:"Software Developer (Freelance)",co:"Remote",w:"2022 – present",p:[
+  "Deliver web applications for small clients end to end, from requirements to deployment and support."]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><header><div><h3>${j.t}</h3><div class="co">${j.co}</div></div><div class="when">${j.w}</div></header><ul>${j.p.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const pipe=[
+ ["In","Ingest","Reddit, Hacker News, NewsAPI, RSS and web search APIs"],
+ ["Cl","Clean","Normalisation, language identification and deduplication"],
+ ["Ml","Classify","Three-class sentiment model served by a Python microservice"],
+ ["Vx","Search","Semantic retrieval with sentence-transformers and FAISS"],
+ ["Go","Deploy","Docker container on Google Cloud Run, behind a REST API"]
+];
+document.getElementById('pipe').innerHTML=pipe.map(s=>`<div class="step"><i>${s[0]}</i><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('');
+
+const groups=[
+ ["Languages",["Python","JavaScript","TypeScript","PHP","SQL","HTML & CSS"]],
+ ["Front end",["React","Tailwind CSS","Bootstrap","jQuery"]],
+ ["Back end",["Django","Flask","FastAPI","Node.js","Express","REST APIs"]],
+ ["Data",["PostgreSQL","MySQL","SQLite","Schema design","Migrations"]],
+ ["Cloud & DevOps",["Docker","Git","CI/CD","Linux","Google Cloud Run","Oracle Cloud"]],
+ ["Machine learning",["PyTorch","scikit-learn","Hugging Face","FAISS","NLP"]]
+];
+document.getElementById('groups').insertAdjacentHTML('beforeend',groups.map(g=>`<div class="group"><h3>${g[0]}</h3><div class="chips">${g[1].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join(''));
+
+const projects=[
+ {n:"Match Prep Analyzer",c:"AI & ML",v:"Public",u:"https://github.com/Don2209/match-prep-analyzer-",d:"Football video analysis for scouting an opponent. A YOLOv8 model fine-tuned on players, ball and referees runs as ONNX in a serverless function; the browser tracks players across frames, splits teams by jersey colour and turns the tracks into tactics.",t:["YOLOv8","ONNX","TypeScript","Vercel"]},
+ {n:"Acoustic Navigation Simulator",c:"AI & ML",v:"Public",u:"https://github.com/Don2209/acoustic-nav-sim",d:"A physics and signal-processing simulation of a backup navigation system for small drones when GPS is unavailable: sound gives bearing and range to a known beacon, and vision handles the close-in work.",t:["Python","Signal processing","Simulation"]},
+ {n:"Sentiment & RAG API",c:"AI & ML",v:"Private",d:"A FastAPI backend that classifies sentiment, retrieves relevant policy documents with retrieval-augmented generation, and uses an LLM to help draft documents from them.",t:["FastAPI","RAG","scikit-learn","LLMs"]},
+ {n:"Stock Price Prediction",c:"AI & ML",v:"Public",u:"https://github.com/Don2209/stock-price-prediction-lstm",d:"An LSTM neural network trained on historical Apple share prices to forecast future prices, with the full workflow from data preparation to evaluation in a notebook.",t:["Python","LSTM","Deep learning"]},
+ {n:"Meridian CRM",c:"Full-stack",v:"Private",d:"A helpdesk and lightweight CRM for a services team: a Flutter mobile app for staff, a PHP JSON API, and a public web form where clients raise support tickets. Multi-tenant from day one, with every record scoped to an organisation.",t:["Flutter","Dart","PHP","REST API"]},
+ {n:"Nhimbe",c:"Full-stack",v:"Private",d:"Our in-house ticketing system, named after the Shona tradition of neighbours working together. Projects, tickets, comments, roles, a personal dashboard, filtering and search, and a full change history.",t:["Next.js","TypeScript","Postgres","Drizzle"]},
+ {n:"Fingerprint Access & Attendance",c:"Systems",v:"Private",d:"A PHP 8 app that controls a Hikvision fingerprint terminal over its ISAPI interface: user enrolment, two-way sync, a live scan feed, an access log and attendance reports, recorded both on the device and in the database.",t:["PHP 8","ISAPI","SQLite / MySQL","Hardware"]},
+ {n:"Multi-School Management",c:"Systems",v:"Private",d:"A management system that serves several schools from one platform, including session-based attendance tracking, reports and analytics.",t:["PHP","MySQL","Reporting"]},
+ {n:"Transerv Dealership CRM",c:"Systems",v:"Private",d:"A multi-branch CRM for an automotive servicing and spare-parts business, covering customer interactions, inventory, service scheduling and branch operations.",t:["JavaScript","CRM","Inventory"]},
+ {n:"Multi-Hotel Management",c:"Systems",v:"Public",u:"https://github.com/Don2209/Multi_Hotel_Management",d:"A hotel management system for running several properties from one place, built with vanilla PHP, MySQL and modern CSS.",t:["PHP","MySQL","CSS"]},
+ {n:"Mutendi",c:"Web",v:"Public",u:"https://github.com/Don2209/mutendi",d:"Church management software for African parishes, designed to keep one record from the local parish up to the diocesan office. The front end is built; the database layer is next.",t:["PHP","UI design","In progress"]},
+ {n:"ClaimsFlow website",c:"Web",v:"Public",u:"https://github.com/Don2209/claimflow",d:"The marketing site for ClaimsFlow by Visyntech. Every route is prerendered to static HTML, so it loads fast on any host and search engines see full content and per-page meta tags.",t:["React 18","TypeScript","Vite","Tailwind"]}
+];
+const cats=["All",...new Set(projects.map(p=>p.c))];
+let cur="All";
+const fl=document.getElementById('filters'),gr=document.getElementById('grid');
+function renderProjects(){
+ fl.innerHTML=cats.map(c=>`<button type="button" id="f-${c.replace(/\W/g,'')}" aria-pressed="${c===cur}">${c}</button>`).join('');
+ gr.innerHTML=projects.filter(p=>cur==="All"||p.c===cur).map(p=>`<article class="proj"><div class="top"><span class="cat">${p.c}</span><span class="vis">${p.v==="Private"?"Private repo":"Public repo"}</span></div><h3>${p.n}</h3><p>${p.d}</p><div class="chips">${p.t.map(x=>`<span>${x}</span>`).join('')}</div>${p.u?`<a class="go" href="${p.u}">View on GitHub →</a>`:''}</article>`).join('');
+}
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;renderProjects();});
+renderProjects();
+
+const certs=[
+ ["Oracle Cloud Infrastructure 2025 DevOps Professional","Oracle"],
+ ["Oracle Cloud Infrastructure 2025 AI Foundations Associate","Oracle"],
+ ["Scrum Fundamentals Certified","SCRUMstudy"]
+];
+document.getElementById('certs').innerHTML=certs.map(c=>`<div class="cred"><i></i><div><b>${c[0]}</b><span>${c[1]}</span></div></div>`).join('');
+}
+</script>
+</body>
+</html>
